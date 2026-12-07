@@ -27,6 +27,8 @@ def read_rentals(path):
 
 def days_late(rental):
     """Number of whole days a rental was kept beyond its rental_duration."""
+    if not rental["return_date"]:
+        return 0
     rented = datetime.fromisoformat(rental["rental_date"])
     returned = datetime.fromisoformat(rental["return_date"])
     days_kept = (returned - rented).days

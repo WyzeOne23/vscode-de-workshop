@@ -8,3 +8,9 @@ __pycache__/
 
 # Files the pipelines write
 output/
+
+.vscode/
+
+test.py
+
+test.sql
