@@ -41,7 +41,7 @@ def fees_by_customer(rentals):
     for rental in rentals:
         fee = days_late(rental) * LATE_FEE_PER_DAY
         name = rental["customer_name"]
-        fees[name] = fee
+        fees[name] = fees.get(name, 0.0) + fee
     return fees
 
 
